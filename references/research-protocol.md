@@ -42,6 +42,40 @@ Create a short plan before searching:
 
 Use multiple discovery routes. Do not rely on one search query or one search provider for non-trivial tasks.
 
+### Parallel Work And Sub-Agents
+
+Use sub-agents or delegated sessions when the research question naturally splits into independent lanes and parallel work improves coverage, speed, or verification quality.
+
+Good parallel lanes:
+
+- source discovery by source type: official, academic, news, community, vendor
+- geography or jurisdiction splits
+- competitor/vendor profiles
+- pro/con or contradiction searches
+- primary-source retrieval from citations found in secondary sources
+- data extraction from separate reports or datasets
+- independent verification of key claims
+
+Avoid delegation when:
+
+- the task is small enough for one pass
+- the work requires a single tightly coupled reasoning chain
+- private/internal data would be exposed without explicit permission
+- sub-agent setup would cost more time than it saves
+- the main agent cannot inspect the delegated outputs
+
+Sub-agent prompt requirements:
+
+- give one narrow question or lane
+- state the source quality rules
+- request source URLs and access dates
+- request atomic claims, not a polished final answer
+- ask for contradictions, weak evidence, and gaps
+- require citations beside claims
+- set a clear stopping condition
+
+The main agent remains responsible for the research ledger, source evaluation, verification gate, and final synthesis. Treat sub-agent output as evidence to inspect, not as verified truth. Merge useful findings into the ledger with source ids and verification status.
+
 ## Phase 3: Source Ledger
 
 For each useful source, record:
